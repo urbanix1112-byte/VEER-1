@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URBANIX | Elite Drops</title>
+
+<style>
+:root{
+ --bg:#020617;
+ --card:rgba(255,255,255,.08);
+ --accent:#00f5ff;
+ --text:#fff;
+ --muted:#9ca3af;
+}
+.light{
+ --bg:#f8fafc;
+ --card:#fff;
+ --text:#020617;
+ --muted:#475569;
+}
+*{box-sizing:border-box;font-family:Poppins,system-ui}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ transition:.4s;
+}
+
+/* HERO */
+.hero{
+ height:90vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ background:
+ radial-gradient(circle at center,rgba(0,245,255,.15),transparent 60%),
+ url('https://images.unsplash.com/photo-1498050108023-c5249f4df085') center/cover;
+}
+.hero h1{
+ font-size:4rem;
+ letter-spacing:6px;
+}
+.hero span{color:var(--accent)}
+.hero p{color:var(--muted)}
+
+/* Toggle */
+.toggle{
+ position:fixed;
+ top:20px;
+ right:20px;
+ padding:10px 16px;
+ border-radius:30px;
+ background:var(--card);
+ cursor:pointer;
+}
+
+/* Section */
+section{
+ max-width:1200px;
+ margin:auto;
+ padding:60px 30px;
+}
+section h2{
+ font-size:2rem;
+ margin-bottom:30px;
+}
+
+/* Grid */
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:30px;
+}
+.card{
+ background:var(--card);
+ border-radius:26px;
+ padding:18px;
+ transition:.4s;
+ position:relative;
+ overflow:hidden;
+}
+.card:hover{
+ transform:scale(1.06);
+ box-shadow:0 40px 80px rgba(0,245,255,.25);
+}
+.card img{
+ width:100%;
+ height:200px;
+ object-fit:cover;
+ border-radius:20px;
+}
+.card h3{margin:14px 0 6px}
+.card p{color:var(--muted);font-size:.9rem}
+
+.buy{
+ display:inline-block;
+ margin-top:12px;
+ padding:14px 26px;
+ border-radius:40px;
+ background:linear-gradient(135deg,#00f5ff,#0077ff);
+ color:#000;
+ text-decoration:none;
+ font-weight:600;
+}
+
+/* Sticky Buy */
+.sticky{
+ position:fixed;
+ bottom:20px;
+ left:50%;
+ transform:translateX(-50%);
+ background:var(--card);
+ padding:14px 26px;
+ border-radius:40px;
+ display:none;
+ gap:20px;
+ align-items:center;
+}
+.sticky.active{display:flex}
+
+/* Footer */
+footer{
+ text-align:center;
+ padding:40px;
+ color:var(--muted);
+}
+</style>
+</head>
+
+<body>
+
+<div class="toggle" onclick="toggleMode()">🌙 / ☀️</div>
+
+<div class="hero">
+  <div>
+    <h1>URBAN<span>IX</span></h1>
+    <p>Elite drops. Zero compromises.</p>
+  </div>
+</div>
+
+<section>
+<h2>🔥 Recommended For You</h2>
+<div class="grid">
+
+  <div class="card" onmouseenter="sticky(this)">
+    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+    <h3>Neo Smart Watch</h3>
+    <p>Precision meets style.</p>
+    <a href="https://example.com/watch" class="buy" target="_blank">Buy</a>
+  </div>
+
+  <div class="card" onmouseenter="sticky(this)">
+    <img src="https://images.unsplash.com/photo-1512499617640-c2f999098c01">
+    <h3>StreetFlex Sneakers</h3>
+    <p>Engineered for movement.</p>
+    <a href="https://example.com/sneakers" class="buy" target="_blank">Buy</a>
+  </div>
+
+  <div class="card" onmouseenter="sticky(this)">
+    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f">
+    <h3>Pulse Headphones</h3>
+    <p>Silence the chaos.</p>
+    <a href="https://example.com/headphones" class="buy" target="_blank">Buy</a>
+  </div>
+
+</div>
+</section>
+
+<div class="sticky" id="stickyBar">
+  <span id="sTitle"></span>
+  <a id="sBuy" class="buy" target="_blank">Buy Now</a>
+</div>
+
+<footer>© 2026 URBANIX — Elite Mode Activated</footer>
+
+<script>
+function toggleMode(){
+ document.body.classList.toggle('light');
+}
+
+const bar=document.getElementById('stickyBar');
+const sTitle=document.getElementById('sTitle');
+const sBuy=document.getElementById('sBuy');
+
+function sticky(card){
+ bar.classList.add('active');
+ sTitle.innerText=card.querySelector('h3').innerText;
+ sBuy.href=card.querySelector('.buy').href;
+}
+</script>
+
+</body>
+</html>
